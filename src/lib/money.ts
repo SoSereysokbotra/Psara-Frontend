@@ -24,9 +24,11 @@ export function formatMoney(
   }
 
   const currency = money.currency ?? site.defaultCurrency;
-  const intlLocale = locale === "km" ? "km-KH" : "en-US";
 
-  return new Intl.NumberFormat(intlLocale, {
+  // Fixed formatting locale on purpose: Node and browsers disagree on how
+  // `km-KH` places the currency symbol ("$18.50" vs "18.50$"), which caused a
+  // React hydration mismatch. USD is shown the same way in both languages.
+  return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency,
     minimumFractionDigits: 2,

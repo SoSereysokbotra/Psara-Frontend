@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Khmer } from "next/font/google";
 import { site } from "@/config/site";
 import { getMessages } from "@/lib/i18n";
+import { getServerLocale } from "@/lib/locale";
 import "@/styles/tokens.css";
 
 const inter = Inter({
@@ -16,21 +17,23 @@ const notoSansKhmer = Noto_Sans_Khmer({
   display: "swap",
 });
 
-const messages = getMessages(site.defaultLocale);
+const defaultMessages = getMessages(site.defaultLocale);
 
 export const metadata: Metadata = {
-  title: messages.common.brandName,
-  description: messages.common.tagline,
+  title: defaultMessages.common.brandName,
+  description: defaultMessages.common.tagline,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getServerLocale();
+
   return (
     <html
-      lang={site.defaultLocale}
+      lang={locale}
       className={`${inter.variable} ${notoSansKhmer.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">

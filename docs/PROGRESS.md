@@ -9,20 +9,25 @@
 - Fonts: Inter for English, Noto Sans Khmer for Khmer (`src/app/layout.tsx`)
 - Rules written: `FRONTEND_STANDARDS.md`
 - Backend information collected: `docs/BACKEND_API.md`, `docs/USER_FLOWS.md`, `contracts/`
-- Open questions answered: Q-1, Q-4 (`en` default), Q-5 (Discovery first after `/styleguide`), Q-6 & Q-7 (delegated decisions recorded), Q-8
-- **Phase F0 complete:**
-  - Initialized Git (no commits made) and Next.js + Tailwind v4 + ESLint + `openapi-typescript`
-  - Created `src/styles/tokens.css`, `src/config/{env,site,routes,limits}.ts`, `src/messages/{en,km}.json`
-  - Created `src/lib/{i18n,money,date}.ts`, `src/lib/api/client.ts`, `src/instrumentation.ts`, and generated OpenAPI types in `src/lib/api/generated/`
-  - Set up automated checks (`pnpm typecheck`, `pnpm lint`, `pnpm test:i18n`, `pnpm check:standards`, `pnpm build`)
+- Open questions answered: Q-1, Q-2 (clean "Psara" text wordmark for now), Q-4 (`en` default), Q-5 (Discovery first after `/styleguide`), Q-6 & Q-7 (delegated decisions recorded), Q-8
+- **Phase F0 complete:** project scaffold, `tokens.css`, `config/*`, `messages/{en,km}.json`, `lib/*`, OpenAPI types (`lib/api/generated/*`), automated checks (`pnpm check`, `pnpm build`)
+- **Phase F1 implemented (uncommitted in the working tree; owner visual review done, commit awaiting owner's go-ahead):**
+  - Core UI primitives in `src/components/ui/` (`Button`, `Input`, `Select`, `Checkbox`, `Dialog`, `Card`, `Badge`, `StatusBadge`, `FeedbackBanner`, `Table`, `Pagination`, `Price`, `Skeleton`, `EmptyState`, `ErrorState`, `ImagePlaceholder`, `Icon`)
+  - Shared components in `src/components/shared/` (`SiteHeader`, `SiteFooter`, `LanguageSwitch`)
+  - Shared area layouts in `src/components/layouts/` (`ShopLayout`, `AccountLayout`, `AuthLayout`, `SellerLayout`, `AdminLayout`)
+  - Dev-only `/styleguide` page (`src/app/styleguide/page.tsx`)
+  - **Visual review 2026-12-16** (headless Chrome, `/styleguide` at 375 / 768 / 1280 px, English and Khmer): no horizontal overflow, header/menu/select/long Khmer text all render correctly. One bug found and fixed: `<Price />` in Khmer caused a React hydration mismatch because Node and Chrome format `km-KH` currency differently (`$18.50` vs `18.50$`); `src/lib/money.ts` now formats money with a fixed `en-US` pattern so server and browser output match in both languages.
 
 ## Not started
 
-- Phase F1: `src/components/ui/`, `src/components/shared/`, shared area layouts, `/styleguide`, and browser/accessibility screenshot tests
-- Phase F3 (next after F1 per Q-5): Discovery pages (Homepage, Products, Stores)
+- Phase F3 (next after F1 approval per Q-5): Discovery pages — Homepage (`/`), Product Listing (`/products`), Product Detail (`/products/[idOrSlug]`), Store Directory (`/stores`), Store Page (`/stores/[idOrSlug]`)
 - Phase F2: Auth & Account pages
 - Phase F4: Cart
 
+## Checked against the backend (read-only, 2026-12-16)
+
+- `D:\Psara\Psara-Backend` gateway `application.yml` still has no catalog/store/cart routes (`ISS-019` open in `docs/agent/ISSUES.md`). Discovery pages will call `/api/v1/...` through `src/lib/api/client.ts` and fall back to contract-matched sample data in `src/mocks/` for UI review (rule F-21, Q-6).
+
 ## Next step
 
-Start **Phase F1**: build the basic UI components (`Button`, `Input`, `Select`, `Checkbox`, `Dialog`, `Card`, `Badge`, `StatusBadge`, `Table`, `Pagination`, `Price`, `Skeleton`, `EmptyState`, `ErrorState`, `Icon`), shared layouts, and the dev-only `/styleguide` page (pending owner answers for Q-2 logo and package approval for `lucide-react` and `@playwright/test` + `@axe-core/playwright` per rule F-33).
+Owner confirms: (1) commit Phase F1, and (2) start **Phase F3 — Page 1: Homepage (`/`)**. Then build the remaining discovery pages one at a time, waiting for owner approval after each page.

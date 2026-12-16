@@ -24,6 +24,9 @@ export const env = {
       process.env.NEXT_PUBLIC_SITE_URL
     );
   },
+  get isDevelopment(): boolean {
+    return process.env.NODE_ENV === "development";
+  },
 } as const;
 
 export function assertEnv(): void {

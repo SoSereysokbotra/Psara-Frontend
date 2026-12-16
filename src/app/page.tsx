@@ -1,17 +1,31 @@
-import { site } from "@/config/site";
+import Link from "next/link";
+import { env } from "@/config/env";
+import { routes } from "@/config/routes";
 import { getMessages } from "@/lib/i18n";
+import { getServerLocale } from "@/lib/locale";
+import { ShopLayout } from "@/components/layouts";
+import { buttonClasses } from "@/components/ui";
 
-export default function HomePage() {
-  const messages = getMessages(site.defaultLocale);
+export default async function HomePage() {
+  const locale = await getServerLocale();
+  const messages = getMessages(locale);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center gap-4 px-6 py-12">
-      <h1 className="text-2xl font-semibold text-foreground">
-        {messages.common.brandName}
-      </h1>
-      <p className="text-base text-foreground-muted">
-        {messages.common.tagline}
-      </p>
-    </main>
+    <ShopLayout
+      locale={locale}
+      title={messages.common.brandName}
+      subtitle={messages.common.tagline}
+    >
+      {env.isDevelopment && (
+        <div>
+          <Link
+            href={routes.styleguide}
+            className={buttonClasses({ variant: "outline", size: "sm" })}
+          >
+            {messages.nav.styleguide}
+          </Link>
+        </div>
+      )}
+    </ShopLayout>
   );
 }

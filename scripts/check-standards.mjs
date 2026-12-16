@@ -91,13 +91,13 @@ for (const file of codeFiles) {
     }
   }
 
-  // 5. No raw <button or <input in app/ or features/ (F-11)
-  if (/^(app|features)\//.test(rel) && file.endsWith(".tsx")) {
+  // 5. No raw <button or <input outside components/ui/ (F-11)
+  if (/^(app|features|components\/shared|components\/layouts)\//.test(rel) && file.endsWith(".tsx")) {
     if (/<(button|input)\b/.test(content)) {
       report(
         "F-11",
         file,
-        "Raw <button> or <input> in page/feature. Use components/ui instead."
+        "Raw <button> or <input> outside components/ui. Use components/ui instead."
       );
     }
   }

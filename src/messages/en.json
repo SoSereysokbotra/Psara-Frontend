@@ -4,7 +4,12 @@
     "tagline": "Cambodian online marketplace",
     "languageEnglish": "English",
     "languageKhmer": "ខ្មែរ",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "switchLanguage": "Switch language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "noImage": "No image available",
+    "copyright": "Psara Marketplace"
   },
   "nav": {
     "home": "Home",
@@ -13,6 +18,14 @@
     "cart": "Cart",
     "wishlist": "Wishlist",
     "account": "Account",
+    "profile": "Profile",
+    "addresses": "Addresses",
+    "sellerPortal": "Seller portal",
+    "adminConsole": "Admin console",
+    "overview": "Overview",
+    "orders": "Orders",
+    "users": "Users",
+    "styleguide": "Styleguide",
     "signIn": "Sign in",
     "signOut": "Sign out"
   },
@@ -22,8 +35,16 @@
     "confirm": "Confirm",
     "save": "Save",
     "delete": "Delete",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
     "addToCart": "Add to cart",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "openDialog": "Open confirmation dialog"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "pageOf": "Page"
   },
   "states": {
     "loading": "Loading...",
@@ -50,5 +71,61 @@
     "VALIDATION_ERROR": "Please check your input and try again.",
     "UPSTREAM_UNAVAILABLE": "Service is temporarily unavailable. Please try again shortly.",
     "UNKNOWN_ERROR": "An unexpected error occurred. Please try again."
+  },
+  "styleguide": {
+    "title": "UI Styleguide",
+    "subtitle": "All shared primitives and states in development mode.",
+    "sections": {
+      "buttons": "Buttons",
+      "inputs": "Inputs, Select & Checkbox",
+      "badges": "Badges & Statuses",
+      "feedback": "Feedback Banners",
+      "cardsAndPrice": "Cards, Price & Image Placeholder",
+      "tableAndPagination": "Table & Pagination",
+      "states": "Loading, Empty & Error States",
+      "dialog": "Confirmation Dialog",
+      "icons": "Icons"
+    },
+    "samples": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "danger": "Danger",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "loadingButton": "Saving",
+      "disabled": "Disabled",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Enter your name",
+      "nameHint": "Shown on your order delivery slip.",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "emailError": "Please enter a valid email address.",
+      "provinceLabel": "Province",
+      "provincePhnomPenh": "Phnom Penh",
+      "provinceSiemReap": "Siem Reap",
+      "provinceBattambang": "Battambang",
+      "agreeLabel": "I agree to receive order updates by email",
+      "badgeDefault": "Default",
+      "badgeMuted": "Muted",
+      "statusPaid": "Paid",
+      "statusPending": "Pending",
+      "statusCancelled": "Cancelled",
+      "statusInfo": "Processing",
+      "bannerSuccess": "Your changes have been saved.",
+      "bannerWarning": "Stock is low for this item.",
+      "bannerDanger": "Unable to complete this action.",
+      "bannerInfo": "Orders over $50 qualify for free delivery.",
+      "cardTitle": "Handwoven Silk Scarf",
+      "cardSubtitle": "Traditional Cambodian craft",
+      "khmerSampleTitle": "ក្រមាសូត្រប្រពៃណីខ្មែរត្បាញដោយដៃ (សាកល្បងអក្សរខ្មែរវែង)",
+      "tableColItem": "Item",
+      "tableColQty": "Qty",
+      "tableColTotal": "Total",
+      "dialogTitle": "Cancel this order?",
+      "dialogDescription": "Cancelling returns the items to stock. This cannot be undone."
+    }
   }
 }
