@@ -1,0 +1,54 @@
+{
+  "common": {
+    "brandName": "Psara",
+    "tagline": "Cambodian online marketplace",
+    "languageEnglish": "English",
+    "languageKhmer": "ខ្មែរ",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "stores": "Stores",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "actions": {
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "addToCart": "Add to cart",
+    "backHome": "Back to home"
+  },
+  "states": {
+    "loading": "Loading...",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "There are no items to display right now.",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "We could not load this content. Please try again."
+  },
+  "price": {
+    "unavailable": "Price not available"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "The email or password is incorrect.",
+    "ACCOUNT_LOCKED": "Too many failed attempts. Please wait 15 minutes and try again.",
+    "ACCOUNT_INACTIVE": "This account is currently inactive.",
+    "EMAIL_IN_USE": "An account with this email already exists.",
+    "INVALID_CODE": "The verification code is invalid or expired.",
+    "EMAIL_NOT_VERIFIED": "Please verify your email address first.",
+    "PRODUCT_NOT_FOUND": "This product could not be found.",
+    "STORE_NOT_FOUND": "This store could not be found.",
+    "OUT_OF_STOCK": "This product is currently out of stock.",
+    "INSUFFICIENT_STOCK": "Requested quantity exceeds available stock.",
+    "RATE_LIMITED": "Too many requests. Please wait a moment and try again.",
+    "VALIDATION_ERROR": "Please check your input and try again.",
+    "UPSTREAM_UNAVAILABLE": "Service is temporarily unavailable. Please try again shortly.",
+    "UNKNOWN_ERROR": "An unexpected error occurred. Please try again."
+  }
+}

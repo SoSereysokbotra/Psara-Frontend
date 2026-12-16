@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/*
+ * Psara Design Tokens (rules F-1, F-4, F-5, F-6, F-8, F-46)
+ * Color policy (2026-12-16): white, black and gray only until brand color is chosen.
+ */
+
+@theme {
+  /* Turn off Tailwind's built-in color palette (F-4) */
+  --color-*: initial;
+}
+
+:root {
+  /* Level 1: Palette (real values defined ONLY here) */
+  --palette-white: #ffffff;
+  --palette-gray-50: #fafafa;
+  --palette-gray-100: #f4f4f5;
+  --palette-gray-200: #e4e4e7;
+  --palette-gray-300: #d4d4d8;
+  --palette-gray-500: #71717a;
+  --palette-gray-700: #3f3f46;
+  --palette-gray-800: #27272a;
+  --palette-black: #111111;
+
+  /* Level 2: Purpose names (components use ONLY these) */
+  --primary: var(--palette-black);
+  --primary-hover: var(--palette-gray-800);
+  --on-primary: var(--palette-white);
+
+  --background: var(--palette-white);
+  --surface: var(--palette-white);
+  --surface-muted: var(--palette-gray-100);
+
+  --foreground: var(--palette-black);
+  --foreground-muted: var(--palette-gray-500);
+
+  --border: var(--palette-gray-200);
+  --focus: var(--palette-black);
+
+  /* Status tokens (black & gray for now; always paired with icon + text per F-32) */
+  --success: var(--palette-gray-800);
+  --on-success: var(--palette-white);
+
+  --warning: var(--palette-gray-200);
+  --on-warning: var(--palette-black);
+
+  --danger: var(--palette-black);
+  --on-danger: var(--palette-white);
+
+  --info: var(--palette-gray-100);
+  --on-info: var(--palette-black);
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(17 17 17 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(17 17 17 / 0.08);
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-header: 20;
+  --z-dropdown: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+@theme inline {
+  /* Colors */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+
+  --color-border: var(--border);
+  --color-focus: var(--focus);
+
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-info: var(--info);
+  --color-on-info: var(--on-info);
+
+  /* Fonts (F-46: Inter for English, Noto Sans Khmer for Khmer) */
+  --font-sans: var(--font-inter), var(--font-noto-sans-khmer), system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+
+  /* Z-index */
+  --z-base: var(--z-base);
+  --z-header: var(--z-header);
+  --z-dropdown: var(--z-dropdown);
+  --z-modal: var(--z-modal);
+  --z-toast: var(--z-toast);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
