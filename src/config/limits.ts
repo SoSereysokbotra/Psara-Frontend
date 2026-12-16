@@ -1,6 +1,12 @@
 export const limits = {
   productsPerPage: 12,
   maxProductsPerPage: 60,
+  storesPerPage: 12,
+  maxStoresPerPage: 60,
+  homepageCategories: 6,
+  homepageProducts: 8,
+  homepageStores: 4,
+  relatedProducts: 4,
   adminUsersPerPage: 20,
   maxAdminUsersPerPage: 100,
   maxAddresses: 20,

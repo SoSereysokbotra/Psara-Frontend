@@ -1,4 +1,5 @@
 import { env } from "@/config/env";
+import { limits } from "@/config/limits";
 
 export interface ProblemDetail {
   status: number;
@@ -20,6 +21,13 @@ export class ApiError extends Error {
     this.code = problem.code;
     this.retryAfterSeconds = problem.retryAfterSeconds;
   }
+}
+
+/**
+ * Returns the backend error `code` for translated error messages (rule F-25).
+ */
+export function getApiErrorCode(error: unknown): string | undefined {
+  return error instanceof ApiError ? error.code : undefined;
 }
 
 let refreshInFlight: Promise<boolean> | null = null;
@@ -98,6 +106,13 @@ export interface ApiRequestOptions extends Omit<RequestInit, "body"> {
   skipAuthRefresh?: boolean;
   next?: NextFetchRequestConfig;
 }
+
+/**
+ * Public catalog and store reads are cached on the server for 60 seconds (Q-7).
+ */
+export const publicReadOptions: Pick<ApiRequestOptions, "next"> = {
+  next: { revalidate: limits.ssrCacheSeconds },
+};
 
 /**
  * Single API client talking exclusively to the gateway (/api/v1, rule F-20).

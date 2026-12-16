@@ -2,6 +2,8 @@ export const routes = {
   home: "/",
   styleguide: "/styleguide",
   products: "/products",
+  productsByCategory: (categorySlug: string) =>
+    `/products?category=${encodeURIComponent(categorySlug)}`,
   product: (idOrSlug: string) => `/products/${encodeURIComponent(idOrSlug)}`,
   stores: "/stores",
   store: (idOrSlug: string) => `/stores/${encodeURIComponent(idOrSlug)}`,
@@ -16,5 +18,6 @@ export const routes = {
   accountAddresses: "/account/addresses",
   seller: "/seller",
   admin: "/admin",
+  adminUsers: "/admin/users",
   adminLogin: "/admin/login",
 } as const;

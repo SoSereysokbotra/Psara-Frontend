@@ -27,6 +27,16 @@ export const env = {
   get isDevelopment(): boolean {
     return process.env.NODE_ENV === "development";
   },
+  /**
+   * Contract-matched sample data from src/mocks/ is only allowed during local
+   * design review (rule F-21). It is always off in production builds.
+   */
+  get useMocks(): boolean {
+    return (
+      process.env.NODE_ENV === "development" &&
+      process.env.NEXT_PUBLIC_USE_MOCKS === "true"
+    );
+  },
 } as const;
 
 export function assertEnv(): void {
